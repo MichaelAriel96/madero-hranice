@@ -1,0 +1,39 @@
+# MaderoTerapie Hranice – statický build bez závislostí
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+# Meta Pixel: v Netlify > Site settings > Environment variables nastavte META_PIXEL_ID
+
+# Jedna hlavní adresa (www). Bez-www trvale přesměrovat (301).
+[[redirects]]
+  from = "https://maderohranice.cz/*"
+  to = "https://www.maderohranice.cz/:splat"
+  status = 301
+  force = true
+
+# Staré adresy z původního webu
+[[redirects]]
+  from = "/files/images/snippetsIMG.jpg"
+  to = "/img/snippetsIMG.jpg"
+  status = 301
+[[redirects]]
+  from = "/files/*"
+  to = "/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https://www.facebook.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src https://www.youtube-nocookie.com; form-action 'self'; base-uri 'self'; object-src 'none'"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

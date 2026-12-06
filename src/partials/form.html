@@ -1,0 +1,44 @@
+<form class="form" id="konzultace-form" name="konzultace" method="POST" action="/dekujeme/" data-netlify="true" netlify-honeypot="web-firma">
+  <input type="hidden" name="form-name" value="konzultace">
+  <input type="hidden" name="stranka" value="">
+  <input type="hidden" name="utm_source" value="">
+  <input type="hidden" name="utm_campaign" value="">
+  <input type="hidden" name="utm_content" value="">
+  <p class="visually-hidden" aria-hidden="true"><label>Nevyplňujte <input name="web-firma" tabindex="-1" autocomplete="off"></label></p>
+  <div class="form__row">
+    <div class="field">
+      <label for="f-jmeno">Jméno</label>
+      <input id="f-jmeno" name="jmeno" type="text" autocomplete="given-name" required>
+    </div>
+    <div class="field">
+      <label for="f-telefon">Telefon</label>
+      <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="777 123 456" required>
+    </div>
+  </div>
+  <fieldset class="field chips">
+    <legend>O co máte zájem?</legend>
+    <label><input type="radio" name="zajem" value="Maderoterapie těla" checked><span>Maderoterapie těla</span></label>
+    <label><input type="radio" name="zajem" value="Maderoterapie obličeje"><span>Obličej</span></label>
+    <label><input type="radio" name="zajem" value="KES MED 360"><span>KES MED 360</span></label>
+    <label><input type="radio" name="zajem" value="Nevím, poraďte"><span>Nevím, poraďte</span></label>
+  </fieldset>
+  <div class="field">
+    <label for="f-kdy">Kdy se vám hodí zavolat?</label>
+    <select id="f-kdy" name="kdy">
+      <option>Kdykoliv</option>
+      <option>Dopoledne</option>
+      <option>Odpoledne</option>
+      <option>Večer</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-zprava">Na co se chcete zeptat? <span class="field__opt">(nepovinné)</span></label>
+    <textarea id="f-zprava" name="zprava" rows="3" placeholder="Např. jestli můžu na masáž s křečovými žilkami."></textarea>
+  </div>
+  <div class="check">
+    <input id="f-souhlas" name="souhlas" type="checkbox" value="ano" required>
+    <label for="f-souhlas">Souhlasím se zpracováním jména a telefonu, abyste mi mohli zavolat. <a href="/ochrana-osobnich-udaju/">Jak s údaji zacházíme</a></label>
+  </div>
+  <button class="btn btn--solid btn--wide" type="submit">Chci nezávaznou konzultaci</button>
+  <p class="form__note">Zavoláme vám zpátky, probereme, co od masáže čekáte, a doporučíme vhodnou terapii. Konzultace vás k ničemu nezavazuje.</p>
+</form>
